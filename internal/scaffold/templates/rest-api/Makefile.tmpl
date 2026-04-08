@@ -1,0 +1,18 @@
+.PHONY: build run test lint docker
+
+APP_NAME := {{.Name}}
+
+build:
+	go build -o bin/$(APP_NAME) .
+
+run:
+	go run .
+
+test:
+	go test ./... -v -race
+
+lint:
+	golangci-lint run ./...
+
+docker:
+	docker build -t $(APP_NAME):latest .

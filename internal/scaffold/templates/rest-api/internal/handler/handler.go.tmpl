@@ -1,0 +1,17 @@
+package handler
+
+import (
+	"encoding/json"
+	"net/http"
+)
+
+func Register(mux *http.ServeMux) {
+	mux.HandleFunc("GET /health", healthHandler)
+}
+
+func healthHandler(w http.ResponseWriter, r *http.Request) {
+	w.Header().Set("Content-Type", "application/json")
+	if err := json.NewEncoder(w).Encode(map[string]string{"status": "ok"}); err != nil {
+		http.Error(w, "encode response", http.StatusInternalServerError)
+	}
+}
